@@ -42,4 +42,29 @@ The `Felt` type implements the standard arithmetic operations, e.g. addition, su
 multiplication, division, etc. which are accessible through the standard Rust operators `+`, `-`,
 `*`, `/`, etc. All arithmetic operations are wrapping, i.e. performed modulo `M`.
 
-TODO: Add examples of using operations on `Felt` type and available functions (`assert*`, etc.).
+### Working with `Felt` values
+
+The `Felt` type supports standard arithmetic operations with wrapping (modulo field size) behavior:
+
+```rust
+let a = felt!(10);
+let b = felt!(20);
+
+// Arithmetic operations
+let sum = a + b;
+let diff = b - a;
+let product = a * b;
+let quotient = b / a;
+
+let x = felt!(5);
+let y = felt!(10);
+
+assert!(y > x);
+assert_eq!(x + x, felt!(10));
+
+let balance = felt!(100);
+let withdrawal = felt!(40);
+
+let remaining = balance - withdrawal;
+
+assert!(remaining >= felt!(0));
